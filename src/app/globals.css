@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ================================
+   LIGHT THEME (Default)
+================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --brand-primary: #0b1424;
+  --brand-accent: #0891b2;
+
+  /* Semantic */
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  /* Surfaces */
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-secondary: #f1f5f9;
+  --border: #e2e8f0;
+  --foreground: #0f172a;
+
+  /* Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-placeholder: #94a3b8;
+
+  /* Interaction */
+  --hover: #f1f5f9;
+  --accent-light: #cffafe;
+  --accent-dark: #0e7490;
+}
+
+/* ================================
+   DARK THEME
+================================ */
+
+.dark {
+  color-scheme: dark;
+
+  /* Brand */
+  --brand-primary: #0891b2;
+  --brand-accent: #22d3ee;
+
+  /* Semantic */
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+
+  /* Surfaces */
+  --background: #060b14;
+  --surface: #0b1424;
+  --surface-secondary: #111c2e;
+  --border: #1e293b;
+  --foreground: #f8fafc;
+
+  /* Typography */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-placeholder: #64748b;
+
+  /* Interaction */
+  --hover: #132038;
+  --accent-light: #083344;
+  --accent-dark: #22d3ee;
+}
+
+/* ================================
+   TAILWIND THEME TOKENS
+================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-accent: var(--brand-accent);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-border: var(--border);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-placeholder: var(--text-placeholder);
+
+  --color-hover: var(--hover);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ================================
+   GLOBAL STYLES
+================================ */
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+@keyframes feedback-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes feedback-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes feedback-icon-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-15deg);
+  }
+  70% {
+    transform: scale(1.12) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes feedback-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes feedback-progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}

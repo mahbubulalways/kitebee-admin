@@ -59,35 +59,38 @@ export default function ImageUpload<T extends FieldValues>({
 
   const registration = register(name, {
     ...rules,
-    validate: {
-      ...(typeof rules?.validate === "object" ? rules.validate : {}),
 
-      fileSize: (files) => {
-        const fileList = files as FileList;
+    required: previewUrl ? false : rules?.required,
 
-        if (!fileList?.length) return true;
+    validate: (files) => {
+      const fileList = files as FileList;
 
-        return (
-          fileList[0].size <= maxSizeMB * 1024 * 1024 ||
-          `Image must be smaller than ${maxSizeMB} MB`
-        );
-      },
+      // নতুন image না থাকলে validation skip
+      if (!fileList?.length) return true;
 
-      fileType: (files) => {
-        const fileList = files as FileList;
+      const file = fileList[0];
 
-        if (!fileList?.length) return true;
+      // File type validation
+      const acceptedTypes = accept.split(",").map((type) => type.trim());
 
-        const acceptedTypes = accept.split(",").map((type) => type.trim());
+      const isAccepted = acceptedTypes.some((type) =>
+        type.endsWith("/*")
+          ? file.type.startsWith(type.replace("/*", "/"))
+          : file.type === type,
+      );
 
-        const isAccepted = acceptedTypes.some((type) =>
-          type.endsWith("/*")
-            ? fileList[0].type.startsWith(type.replace("/*", "/"))
-            : fileList[0].type === type,
-        );
+      if (!previewUrl) {
+        if (!isAccepted) {
+          return "Please select a valid image file";
+        }
+      }
 
-        return isAccepted || "Please select a valid image file";
-      },
+      // File size validation
+      if (file.size > maxSizeMB * 1024 * 1024) {
+        return `Image must be smaller than ${maxSizeMB} MB`;
+      }
+
+      return true;
     },
   });
 

@@ -3,41 +3,25 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { LuBriefcaseBusiness, LuX } from "react-icons/lu";
-
 import ReusableModal from "@/components/Reusable/ReusableModal";
 import { Button, Input, Textarea } from "@/components/Reusable";
 import ImageUpload from "@/components/Reusable/ImageUpload";
 import ToggleSwitch from "@/components/Reusable/ToggleSwitch";
 import TagInput from "@/components/Reusable/TagInput";
-
 import { useCreateBusinessMutation } from "@/redux/service/business-type/business-type.api";
 import { useGetRolesOptionsQuery } from "@/redux/service/role/roleApi";
 
 import { formatLabelValueArray } from "@/utils/formatLabelValueArray";
-import type { CreateBusinessTypePayload } from "@/redux/service/business-type/business-type.type";
-import { FiAlertCircle } from "react-icons/fi";
+import {
+  businessTypeDefaultValues,
+  type CreateBusinessTypePayload,
+} from "@/redux/service/business-type/business-type.type";
 import { CreateUpdateError } from "@/components/Common/CreateUpdateError";
 import { getErrorMessage } from "@/utils/getErrorMessage";
 import { BusinessTypeCreateModalProps } from "@/components/Shared/modal/modal";
 import { showFeedback } from "@/redux/features/feedback/feedbackSlice";
 import { useAppDispatch } from "@/redux/hooks";
 import modifyPayload from "@/utils/modifyPayload";
-
-interface BusinessTypeFormValues {
-  name: string;
-  description: string;
-  image: string;
-  isActive: boolean;
-  roles: string[];
-}
-
-const defaultValues: BusinessTypeFormValues = {
-  name: "",
-  description: "",
-  image: "",
-  isActive: true,
-  roles: [],
-};
 
 export default function BusinessTypeCreateModal({
   isOpen,
@@ -51,8 +35,8 @@ export default function BusinessTypeCreateModal({
     control,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<BusinessTypeFormValues>({
-    defaultValues,
+  } = useForm<CreateBusinessTypePayload>({
+    defaultValues: businessTypeDefaultValues,
     mode: "onSubmit",
   });
 
@@ -75,12 +59,12 @@ export default function BusinessTypeCreateModal({
 
   const handleClose = () => {
     if (isBusy) return;
-    reset(defaultValues);
+    reset(businessTypeDefaultValues);
     setErrorMessage("");
     onClose();
   };
 
-  const onSubmit = async (values: BusinessTypeFormValues) => {
+  const onSubmit = async (values: CreateBusinessTypePayload) => {
     setErrorMessage("");
     try {
       const formData = modifyPayload(values);
@@ -105,7 +89,6 @@ export default function BusinessTypeCreateModal({
         );
       }
     } catch (error: unknown) {
-      console.log(error);
       setErrorMessage(getErrorMessage(error));
     }
   };
@@ -158,13 +141,11 @@ export default function BusinessTypeCreateModal({
         )}
 
         {/* Business Name */}
-        <Input<BusinessTypeFormValues>
+        <Input<CreateBusinessTypePayload>
           name="name"
           register={register}
           rules={{
             required: "Business name is required",
-            validate: (value) =>
-              value.toString().length > 0 || "Business name cannot be empty",
           }}
           label="Business Name"
           placeholder="e.g. Restaurant"
@@ -174,24 +155,11 @@ export default function BusinessTypeCreateModal({
         />
 
         {/* Description */}
-        <Textarea<BusinessTypeFormValues>
+        <Textarea<CreateBusinessTypePayload>
           name="description"
           register={register}
           rules={{
             required: "Description is required",
-            validate: (value) => {
-              const trimmed = value.toString();
-
-              if (!trimmed) {
-                return "Description is required";
-              }
-
-              if (trimmed.length < 10) {
-                return "Description must be at least 10 characters";
-              }
-
-              return true;
-            },
           }}
           label="Description"
           placeholder="Write your business description..."
@@ -203,7 +171,7 @@ export default function BusinessTypeCreateModal({
         />
 
         {/* Roles */}
-        <TagInput<BusinessTypeFormValues>
+        <TagInput<CreateBusinessTypePayload>
           name="roles"
           control={control}
           options={roles || []}
@@ -242,7 +210,7 @@ export default function BusinessTypeCreateModal({
             </p>
           </div>
 
-          <ToggleSwitch<BusinessTypeFormValues>
+          <ToggleSwitch<CreateBusinessTypePayload>
             name="isActive"
             register={register}
             label="Business type status"
@@ -251,7 +219,7 @@ export default function BusinessTypeCreateModal({
         </div>
 
         {/* Image */}
-        <ImageUpload<BusinessTypeFormValues>
+        <ImageUpload<CreateBusinessTypePayload>
           name="image"
           register={register}
           label="Image"

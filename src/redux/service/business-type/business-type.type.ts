@@ -2,7 +2,8 @@ import { IRole } from "../role/roleTypes";
 export interface IBusinessRoles {
   role: IRole;
 }
-export interface IBusinessType {
+
+export interface IBusinessTypeResponse {
   id: string;
   name: string;
   slug: string;
@@ -17,7 +18,7 @@ export interface IBusinessType {
 export interface CreateBusinessTypePayload {
   name: string;
   description?: string | null;
-  image?: File | null;
+  image?: File | null | string;
   isActive?: boolean;
   roles: string[];
 }
@@ -55,3 +56,12 @@ export interface PaginatedResponse<T> {
     totalPages: number;
   };
 }
+
+// DEFAULT VALUE
+export const businessTypeDefaultValues: CreateBusinessTypePayload = {
+  name: "",
+  description: "",
+  image: null,
+  isActive: true,
+  roles: [],
+};

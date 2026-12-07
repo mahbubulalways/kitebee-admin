@@ -5,7 +5,7 @@ import {
   ApiResponse,
   BusinessTypeQueryParams,
   CreateBusinessTypeRequest,
-  IBusinessType,
+  IBusinessTypeResponse,
   PaginatedResponse,
   UpdateBusinessTypePayload,
 } from "./business-type.type";
@@ -14,7 +14,7 @@ export const businessApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // Get all businesses
     getBusinesses: builder.query<
-      PaginatedResponse<IBusinessType>,
+      PaginatedResponse<IBusinessTypeResponse>,
       BusinessTypeQueryParams
     >({
       query: (params) => ({
@@ -36,7 +36,7 @@ export const businessApi = baseApi.injectEndpoints({
     }),
 
     // Get single business
-    getBusinessById: builder.query<ApiResponse<IBusinessType>, string>({
+    getBusinessById: builder.query<ApiResponse<IBusinessTypeResponse>, string>({
       query: (id) => `/business-type/${id}`,
 
       providesTags: (_result, _error, id) => [{ type: "BusinessType", id }],
@@ -44,7 +44,7 @@ export const businessApi = baseApi.injectEndpoints({
 
     // Create business
     createBusiness: builder.mutation<
-      ApiResponse<IBusinessType>,
+      ApiResponse<IBusinessTypeResponse>,
       CreateBusinessTypeRequest
     >({
       query: (body) => ({
@@ -58,8 +58,8 @@ export const businessApi = baseApi.injectEndpoints({
 
     // Update business
     updateBusiness: builder.mutation<
-      ApiResponse<IBusinessType>,
-      { id: string; body: UpdateBusinessTypePayload }
+      ApiResponse<IBusinessTypeResponse>,
+      { id: string; body: CreateBusinessTypeRequest }
     >({
       query: ({ id, body }) => ({
         url: `/business-type/${id}`,

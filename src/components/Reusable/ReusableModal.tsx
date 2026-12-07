@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { LuX, LuLayers3 } from "react-icons/lu";
 
@@ -14,6 +14,7 @@ interface ReusableModalProps {
   size?: "sm" | "md" | "lg" | "xl";
   closeOnOverlay?: boolean;
   showCloseButton?: boolean;
+  hasError?: boolean;
 }
 
 const modalSizes = {
@@ -31,9 +32,11 @@ export default function ReusableModal({
   children,
   footer,
   size = "md",
+  hasError = false,
   closeOnOverlay = true,
   showCloseButton = true,
 }: ReusableModalProps) {
+  const contentRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!isOpen) return;
 
@@ -52,6 +55,15 @@ export default function ReusableModal({
     };
   }, [isOpen, onClose]);
 
+  useEffect(() => {
+    if (!isOpen || !hasError) return;
+
+    contentRef.current?.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [isOpen, hasError]);
+
   if (!isOpen || typeof document === "undefined") return null;
 
   return createPortal(
@@ -65,11 +77,11 @@ export default function ReusableModal({
         backdrop-blur-[3px]
         animate-in fade-in duration-200
       "
-      onMouseDown={(event) => {
-        if (closeOnOverlay && event.target === event.currentTarget) {
-          onClose();
-        }
-      }}
+      // onMouseDown={(event) => {
+      //   if (closeOnOverlay && event.target === event.currentTarget) {
+      //     onClose();
+      //   }
+      // }}
     >
       <div
         role="dialog"
@@ -159,6 +171,7 @@ export default function ReusableModal({
 
         {/* Content */}
         <div
+          ref={contentRef}
           className="
           min-h-0 flex-1 overflow-y-auto
           px-6 py-6

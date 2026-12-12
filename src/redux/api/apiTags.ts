@@ -1,1 +1,1 @@
-export const API_TAGS = ["Role", "BusinessType", "User"] as const;
+export const API_TAGS = ["Role", "BusinessType", "User", "LOGIN"] as const;

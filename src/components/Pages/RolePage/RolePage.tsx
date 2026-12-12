@@ -35,17 +35,19 @@ import CreateRoleModal from "@/components/Modals/CreateModal/CreateRoleModal";
 import { useGetRolesQuery } from "@/redux/service/role/roleApi";
 import UpdateRoleModal from "@/components/Modals/UpdateModal/UpdateRoleModal";
 import { IRole } from "@/redux/service/role/roleTypes";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 
 type StatusFilter = "all" | "active" | "inactive";
 type RoleTypeFilter = "all" | "system" | "custom";
 
 export default function RolePage() {
   // API
-  const { data, isLoading, isError, refetch } = useGetRolesQuery({});
+  const { data, isLoading, isError, refetch, error } = useGetRolesQuery({});
 
   // API response data
   const roles: IRole[] = data?.data ?? [];
-
+  // Error message
+  const errorMessage = isError ? getErrorMessage(error) : null;
   // Modal
   const [isCreateOpen, setIsCreateOpen] = useState(false);
 
@@ -265,7 +267,7 @@ export default function RolePage() {
               <TableError
                 colSpan={6}
                 title="Failed to load roles"
-                description="Something went wrong while fetching roles."
+                description={errorMessage!}
               />
             ) : paginatedRoles.length === 0 ? (
               <TableEmpty

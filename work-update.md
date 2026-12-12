@@ -3,7 +3,7 @@
 - Business type update/ status update/ view ✓
 - Error modal scroll top✓
 - Role assign or remove from business type✓
-- Crete admin/authenticate/authorization/validation
+- Crete admin/authenticate/authorization/validation✓
 - change password/update password
 - Tenant Research
 

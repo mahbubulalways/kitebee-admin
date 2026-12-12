@@ -1,18 +1,17 @@
 import { baseApi } from "@/redux/api/baseApi";
 
 import type {
-  ApiResponse,
   CreateRolePayload,
   IRole,
-  PaginatedResponse,
   RoleQueryParams,
   UpdateRolePayload,
 } from "./roleTypes";
+import { TApiResponse, TPaginatedResponse } from "@/redux/types";
 
 export const roleApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // Get all roles
-    getRoles: builder.query<PaginatedResponse<IRole>, RoleQueryParams>({
+    getRoles: builder.query<TPaginatedResponse<IRole>, RoleQueryParams>({
       query: (params) => ({
         url: "/roles",
         method: "GET",
@@ -32,7 +31,7 @@ export const roleApi = baseApi.injectEndpoints({
     }),
 
     // Get all roles Options
-    getRolesOptions: builder.query<PaginatedResponse<IRole>, RoleQueryParams>({
+    getRolesOptions: builder.query<TPaginatedResponse<IRole>, RoleQueryParams>({
       query: (params) => ({
         url: "/roles/options",
         method: "GET",
@@ -52,14 +51,14 @@ export const roleApi = baseApi.injectEndpoints({
     }),
 
     // Get single role
-    getRoleById: builder.query<ApiResponse<IRole>, string>({
+    getRoleById: builder.query<TApiResponse<IRole>, string>({
       query: (id) => `/roles/${id}`,
 
       providesTags: (_result, _error, id) => [{ type: "Role", id }],
     }),
 
     // Create role
-    createRole: builder.mutation<ApiResponse<IRole>, CreateRolePayload>({
+    createRole: builder.mutation<TApiResponse<IRole>, CreateRolePayload>({
       query: (body) => ({
         url: "/roles",
         method: "POST",
@@ -71,7 +70,7 @@ export const roleApi = baseApi.injectEndpoints({
 
     // Update role
     updateRole: builder.mutation<
-      ApiResponse<IRole>,
+      TApiResponse<IRole>,
       { id: string; body: UpdateRolePayload }
     >({
       query: ({ id, body }) => ({
@@ -87,7 +86,7 @@ export const roleApi = baseApi.injectEndpoints({
     }),
 
     // Delete role
-    deleteRole: builder.mutation<ApiResponse<null>, string>({
+    deleteRole: builder.mutation<TApiResponse<null>, string>({
       query: (id) => ({
         url: `/roles/${id}`,
         method: "DELETE",

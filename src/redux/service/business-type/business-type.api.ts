@@ -2,19 +2,18 @@ import { baseApi } from "@/redux/api/baseApi";
 
 import { BusinessType } from "@/components/types/business-types";
 import {
-  ApiResponse,
   BusinessTypeQueryParams,
   CreateBusinessTypeRequest,
   IBusinessTypeResponse,
-  PaginatedResponse,
   UpdateBusinessTypePayload,
 } from "./business-type.type";
+import { TApiResponse, TPaginatedResponse } from "@/redux/types";
 
 export const businessApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     // Get all businesses
     getBusinesses: builder.query<
-      PaginatedResponse<IBusinessTypeResponse>,
+      TPaginatedResponse<IBusinessTypeResponse>,
       BusinessTypeQueryParams
     >({
       query: (params) => ({
@@ -36,15 +35,17 @@ export const businessApi = baseApi.injectEndpoints({
     }),
 
     // Get single business
-    getBusinessById: builder.query<ApiResponse<IBusinessTypeResponse>, string>({
-      query: (id) => `/business-type/${id}`,
+    getBusinessById: builder.query<TApiResponse<IBusinessTypeResponse>, string>(
+      {
+        query: (id) => `/business-type/${id}`,
 
-      providesTags: (_result, _error, id) => [{ type: "BusinessType", id }],
-    }),
+        providesTags: (_result, _error, id) => [{ type: "BusinessType", id }],
+      },
+    ),
 
     // Create business
     createBusiness: builder.mutation<
-      ApiResponse<IBusinessTypeResponse>,
+      TApiResponse<IBusinessTypeResponse>,
       CreateBusinessTypeRequest
     >({
       query: (body) => ({
@@ -58,7 +59,7 @@ export const businessApi = baseApi.injectEndpoints({
 
     // Update business
     updateBusiness: builder.mutation<
-      ApiResponse<IBusinessTypeResponse>,
+      TApiResponse<IBusinessTypeResponse>,
       { id: string; body: CreateBusinessTypeRequest }
     >({
       query: ({ id, body }) => ({
@@ -74,7 +75,7 @@ export const businessApi = baseApi.injectEndpoints({
     }),
 
     // Delete business
-    deleteBusiness: builder.mutation<ApiResponse<null>, string>({
+    deleteBusiness: builder.mutation<TApiResponse<null>, string>({
       query: (id) => ({
         url: `/business-type/${id}`,
         method: "DELETE",
